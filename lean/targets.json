@@ -24,6 +24,30 @@
           "value": "回答此问可确定，对任意正的标签数和副本数，等角间隔的纯实比特态族是否都达到均匀先验下正确识别制备标签的最大概率。"
         }
       },
+      "review": {
+        "boundary_cases": "One label gives success one. With two labels the reference uses orthogonal states and reaches success one. The formula applies with a single copy and retains the unresolved range with at least three labels.",
+        "correspondence": {
+          "conclusion": "For each admissible pair the best success probability of any competing pure real ensemble is at most the best success probability of the equally spaced reference ensemble.",
+          "correspondence": "The trace against a rank one tensor projector is a quadratic form. Real parts of complex effects preserve those quadratic forms and feasibility. Compactness of the joint measurement set converts the comparison of maxima into the existential polygon measurement used in Lean.",
+          "definitions": "The real unit vectors generate rank one density matrices, the tensor vectors represent identical copies, and normalized positive measurement effects yield the uniform success probability of Definition One.",
+          "hypotheses": "The number of labels and the number of copies are positive, the source label is uniform, the competing density matrices are pure and real, and every candidate measurement is a joint positive operator-valued measure.",
+          "reviewer": "site-review-0Y-6-m0nk0hihWTL_ZikBClEzhCh3eMLFniKdPbSJck",
+          "scope": "This covers Section Twelve, Question Two as stated, including the range where the number of states does not exceed the number of copies. Theorem Eight point Two supplies the partial case where the number of states exceeds the number of copies.",
+          "source_statement": "Question Two in Section Twelve asks whether a regular polygon is the most discriminable pure rebit ensemble for every number of copies. Sections Eight point Two and Eleven point Three make the quantification over the number of labels explicit."
+        },
+        "dependencies": "The source correspondence uses finite tensor coordinates, rank one trace identities, realification of effects and compactness of the feasible measurement set. The target imports Mathlib and does not assume a result about regular polygon optimality.",
+        "domains": "The natural parameters are positive and the finite tensor basis consists of strings of two-coordinate indices of the requested length. Each effect is on the full joint space, and the indexed ensembles have the same number of labels.",
+        "evidence": {
+          "audit_sha256": "7dde0f2c762dd556236415d5afe79d8ae0a7be189897fbaa53682b1d56365364",
+          "owner_pull_request": 1,
+          "proposal_sha256": "233b0c819d37bc9925a9c49d257546c7b93cb6eb10d7893fe0fb3983c175fc54"
+        },
+        "nonvacuity": "Real unit vector ensembles exist for every label count. The uniform identity effects give a feasible measurement. Finite dimensional compactness and continuity ensure attainment for the reference and every competitor.",
+        "preparer": "site-publication-1c1476fdd705b4064e8c2bd1f0fdb2df7bd95e2e",
+        "reviewer": "site-review-0Y-6-m0nk0hihWTL_ZikBClEzhCh3eMLFniKdPbSJck",
+        "source_sha256": "21ec3976ed4463afd50bd50c4f71dd6ca68866b3a8ce3cbd87963507435e3078",
+        "target_digest": "d7d4cfcf7cac0966db4d597fa60a6f985762afb11e726af4cc111adf3207db12"
+      },
       "source": {
         "authors": [
           "Maria Kvashchuk",
@@ -39,7 +63,7 @@
         "revision": "1c1476fdd705b4064e8c2bd1f0fdb2df7bd95e2e",
         "sha256": "21ec3976ed4463afd50bd50c4f71dd6ca68866b3a8ce3cbd87963507435e3078"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d7d4cfcf7cac0966db4d597fa60a6f985762afb11e726af4cc111adf3207db12"
     }
   }
