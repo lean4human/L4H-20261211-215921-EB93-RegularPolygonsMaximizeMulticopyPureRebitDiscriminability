@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The target covers one label, two labels and one copy. Zero labels and zero copies lie outside the frozen statement.",
+      "clause": "positive-parameters",
+      "conclusion": "For each admissible pair the target asks the optimality comparison for that same pair, as the authors ask in Question Two.",
+      "definitions": "The label type is the natural finite index type and the basis index assigns one of two coordinates to each copy.",
+      "dependencies": "The finite indices implement the change from the paper's one-based numbering to the manuscript's zero-based numbering.",
+      "hypotheses": "The positivity arrows express the two positive integer assumptions in the first sentence and require no relation between the parameters.",
+      "nonvacuity": "Positive parameter pairs exist, including three labels and three copies in the range for which the authors report numerical evidence.",
+      "quantifiers": "The target ranges over every positive integer number of labels and every positive integer number of copies independently.",
+      "scope_and_credit": "Section Eleven, subsection Three explicitly describes the range as independent of the number of states and the number of copies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One label gives a single unit vector. Two labels give the two orthogonal coordinate vectors and therefore antipodal Bloch projections.",
+      "clause": "regular-polygon",
+      "conclusion": "The reference projectors have equally spaced Bloch vectors on the real qubit great circle, as in the authors' regular polygon construction.",
+      "definitions": "The reference vector has cosine and sine coordinates at the displayed angle. Its rank one projector has Bloch coordinates with twice that angle.",
+      "dependencies": "The target uses the ordinary real trigonometric functions. A common change of phase is a real rotation and conjugates all effects on the tensor space.",
+      "hypotheses": "A positive label count makes the angle denominator nonzero, and the trigonometric identity gives unit length.",
+      "nonvacuity": "The formula produces a real unit vector for every finite label, so a reference ensemble exists for every admissible parameter pair.",
+      "quantifiers": "Each label in the common finite label type gives exactly one reference vector, using the same positive label count.",
+      "scope_and_credit": "The regular polygon is the construction of Sections Eight point Two and Eleven point Three, with its phase fixed at the first coordinate axis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Opposite unit vectors give the same state. Repeated preparations are allowed by the indexed formulation and are limits of distinct preparations.",
+      "clause": "pure-rebit-ensembles",
+      "conclusion": "The left side can use any family of pure rebits with the specified label count, including every family in the paper's optimization.",
+      "definitions": "Each real unit vector generates a symmetric positive projection of rank one and trace one. Every pure real density matrix has such a vector.",
+      "dependencies": "The rank one projection representation is the real pure state construction in Section Eight, subsection One. The objective depends only on the projection.",
+      "hypotheses": "The sum of the squares of the two real coordinates is one, giving exactly the unit length hypothesis wherever the vector is used.",
+      "nonvacuity": "For every label count one can choose all the polygon vectors, or use the first coordinate vector at every label.",
+      "quantifiers": "All indexed families of real two-coordinate vectors are considered, with the unit length equation imposed separately at every label.",
+      "scope_and_credit": "The original second question restricts both the regular polygon and its competitors to pure real states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero effects are permitted by semidefiniteness, and with one label the sum constraint forces the effect to be the identity.",
+      "clause": "joint-measurements",
+      "conclusion": "Taking real parts preserves the identity sum and all probabilities on real tensors. A real symmetric positive matrix is positive upon complexification.",
+      "definitions": "The sum of the effect matrices is the identity entry by entry on the full tensor product basis, which encodes a joint measurement.",
+      "dependencies": "For a complex vector with real and imaginary parts, the quadratic form of a real symmetric matrix is the sum of its quadratic forms on those parts.",
+      "hypotheses": "The complex measurement has Hermitian positive effects with identity sum. Entrywise real parts on the real input basis satisfy the Lean constraints.",
+      "nonvacuity": "Assigning every label the identity divided by the positive label count gives a feasible measurement for all admissible parameters.",
+      "quantifiers": "For every label the matrix is symmetric and its quadratic form is nonnegative for all real vectors on the joint basis.",
+      "scope_and_credit": "Definition One permits joint measurements on all copies. The real matrix representation preserves those achievable scores for the specified inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one copy the product of coordinates reduces to the original coordinates, and for one label the identity measurement gives success one.",
+      "clause": "uniform-copy-success",
+      "conclusion": "The score attached to a feasible measurement is exactly the uniform average of its correct-label probabilities in Definition One.",
+      "definitions": "The product of coordinates over the copy indices defines the tensor vector. Its quadratic form equals the trace of its rank one projector times the effect.",
+      "dependencies": "The tensor vector appears at Target lines nine and ten. Tensoring the rank one projection gives the projector onto that tensor vector.",
+      "hypotheses": "Each label has prior probability one divided by the label count, and the received copies all use the state attached to the same label.",
+      "nonvacuity": "The score is well defined for the uniform identity measurement, with all summations finite and the normalizing count positive.",
+      "quantifiers": "The score sums over all labels, and the two inner sums range over all ordered pairs of joint basis elements.",
+      "scope_and_credit": "The displayed success criterion is the minimum-error discrimination objective of Equation Two. The target restricts the competitors to pure rebits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed. The manuscript includes cases with too few labels for the circle-design result, including positive pairs with at least three labels.",
+      "clause": "optimality-comparison",
+      "conclusion": "Every competing score is less than or equal to the reference score. Taking the reference ensemble itself as competitor also gives reference attainment.",
+      "definitions": "The manuscript's discriminability is the attained maximum of the score. The target expresses that comparison using an attaining polygon measurement.",
+      "dependencies": "Compactness gives a maximizing polygon measurement. The unit length and feasibility conditions let that same measurement be compared with all competitors.",
+      "hypotheses": "Reference and competing measurements have the same finite basis and label set, with the same normalization and measure feasibility conditions.",
+      "nonvacuity": "The normalized positive effects form a nonempty closed bounded set in finite dimension. Each effect lies between zero and the identity, and the score is continuous.",
+      "quantifiers": "For each positive parameter pair a single polygon measurement must dominate all pairs of competing pure ensembles and feasible joint measurements.",
+      "scope_and_credit": "Theorem Eight point Two establishes the range with more states than copies. The second question asks the full comparison for all positive parameter pairs.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "233b0c819d37bc9925a9c49d257546c7b93cb6eb10d7893fe0fb3983c175fc54",
+  "repository": "lean4human/L4H-20261211-215921-EB93-RegularPolygonsMaximizeMulticopyPureRebitDiscriminability",
+  "reviewer_operation": "site-review-0Y-6-m0nk0hihWTL_ZikBClEzhCh3eMLFniKdPbSJck",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The authors explicitly pose the universal regular polygon comparison in Section Twelve, Question Two and specify its independent label and copy counts in Sections Eight point Two and Eleven point Three. The six anchors cover both positive parameters, the equally spaced reference, all pure real competitors, the feasible joint measurements, the uniform copy score and the comparison of optima. The target retains the unresolved range as well as the range proved in Theorem Eight point Two.",
+  "source_digest": "21ec3976ed4463afd50bd50c4f71dd6ca68866b3a8ce3cbd87963507435e3078",
+  "target_id": "proposition"
+}

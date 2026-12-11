@@ -1,0 +1,110 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N$ and $k$ be positive integers. For $i=0,\\ldots,N-1$, let",
+      "id": "positive-parameters",
+      "lean_fragment": "  ∀ N k : ℕ, 0 < N → 0 < k →\n    let basisIndex := Fin k → Fin 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nu_i=\n\\begin{pmatrix}\n\\cos(\\pi i/N)\\\\\n\\sin(\\pi i/N)\n\\end{pmatrix},\n\\qquad\nP_i=u_i u_i^{\\mathsf T}.\n$$",
+      "id": "regular-polygon",
+      "lean_fragment": "    let polygon : Fin N → Fin 2 → ℝ := fun i j =>\n      let angle := Real.pi * (i.val : ℝ) / (N : ℝ)\n      if j.val = 0 then Real.cos angle else Real.sin angle",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A pure rebit has density matrix $\\rho=vv^{\\mathsf T}$ for a real unit vector $v\\in\\mathbb R^2$.",
+      "id": "pure-rebit-ensembles",
+      "lean_fragment": "      ∀ v : Fin N → Fin 2 → ℝ, (∀ i, v i 0 ^ 2 + v i 1 ^ 2 = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A joint positive operator-valued measure on $(\\mathbb C^2)^{\\otimes k}$ has one effect $M_i$ per label, with $M_i\\succeq 0$ and $\\sum_{i=0}^{N-1} M_i=I$.",
+      "id": "joint-measurements",
+      "lean_fragment": "    let isPOVM (M : Fin N → Matrix basisIndex basisIndex ℝ) : Prop :=\n      (∀ i a b, M i a b = M i b a) ∧\n      (∀ i (x : basisIndex → ℝ),\n        0 ≤ Finset.sum Finset.univ (fun a =>\n          Finset.sum Finset.univ (fun b => x a * M i a b * x b))) ∧\n      (∀ a b : basisIndex,\n        Finset.sum Finset.univ (fun i => M i a b) =\n          (if a = b then (1 : ℝ) else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A pure rebit has density matrix $\\rho=vv^{\\mathsf T}$ for a real unit vector $v\\in\\mathbb R^2$. A label $i$ is sampled with probability $1/N$, and the receiver gets $k$ identical copies of its state, $\\rho_i^{\\otimes k}$. A joint positive operator-valued measure on $(\\mathbb C^2)^{\\otimes k}$ has one effect $M_i$ per label, with $M_i\\succeq 0$ and $\\sum_{i=0}^{N-1} M_i=I$. The $k$-copy discriminability is the optimal probability of identifying the prepared label,\n$$\n\\operatorname{Discr}_k((\\rho_i)_{i=0}^{N-1})\n=\\max_{\\{M_i\\}}\\frac1N\\sum_{i=0}^{N-1}\\operatorname{Tr}(\\rho_i^{\\otimes k}M_i).\n$$\nThe maximum ranges over all such joint measurements.",
+      "id": "uniform-copy-success",
+      "lean_fragment": "    let success (v : Fin N → Fin 2 → ℝ)\n        (M : Fin N → Matrix basisIndex basisIndex ℝ) : ℝ :=\n      Finset.sum Finset.univ (fun i =>\n        Finset.sum Finset.univ (fun a =>\n          Finset.sum Finset.univ (fun b =>\n            tensorVector (v i) a * M i a b * tensorVector (v i) b))) / (N : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "These projectors have equally spaced Bloch vectors in the $XZ$-plane. Does the regular polygon ensemble maximize the uniform-prior $k$-copy discriminability among all ensembles of $N$ pure rebits? Equivalently, does\n$$\n\\operatorname{Discr}_k((\\rho_i)_{i=0}^{N-1})\n\\le \\operatorname{Discr}_k((P_i)_{i=0}^{N-1})\n$$\nhold for every positive $N,k$ and every indexed family of $N$ pure rebit density matrices $(\\rho_i)_{i=0}^{N-1}$?",
+      "id": "optimality-comparison",
+      "lean_fragment": "    ∃ M : Fin N → Matrix basisIndex basisIndex ℝ, isPOVM M ∧\n      ∀ v : Fin N → Fin 2 → ℝ, (∀ i, v i 0 ^ 2 + v i 1 ^ 2 = 1) →\n        ∀ E : Fin N → Matrix basisIndex basisIndex ℝ, isPOVM E →\n          success v E ≤ success polygon M",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1c1476fdd705b4064e8c2bd1f0fdb2df7bd95e2e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement fixes the regular polygon and compares its best joint measurement with all joint measurements for every competing family of pure rebits, for every positive number of labels and copies.",
+      "credit": "Maria Kvashchuk, Polina Chernyshova, Lucas E. A. Porto, Ties-A. Ohst, Lucas B. Vieira, and Marco Túlio Quintino posed the question. Their Theorem Eight point Two proves optimality when the number of states exceeds the number of copies. They report numerical evidence outside that range.",
+      "motivation": "Several identical copies allow a joint measurement to identify which label was prepared. For real two-dimensional pure states, the authors ask whether evenly spaced Bloch vectors always give the highest success probability under equal prior probabilities.",
+      "statement": "Let $N$ and $k$ be positive integers. For $i=0,\\ldots,N-1$, let\n$$\nu_i=\n\\begin{pmatrix}\n\\cos(\\pi i/N)\\\\\n\\sin(\\pi i/N)\n\\end{pmatrix},\n\\qquad\nP_i=u_i u_i^{\\mathsf T}.\n$$\nThese projectors have equally spaced Bloch vectors in the $XZ$-plane. Does the regular polygon ensemble maximize the uniform-prior $k$-copy discriminability among all ensembles of $N$ pure rebits? Equivalently, does\n$$\n\\operatorname{Discr}_k((\\rho_i)_{i=0}^{N-1})\n\\le \\operatorname{Discr}_k((P_i)_{i=0}^{N-1})\n$$\nhold for every positive $N,k$ and every indexed family of $N$ pure rebit density matrices $(\\rho_i)_{i=0}^{N-1}$?",
+      "title": "Are regular polygons optimal for multicopy discrimination of pure rebits?"
+    },
+    "zh": {
+      "contribution": "Lean 陈述固定正多边形态族，对每一对正整数标签数和副本数，用它的最优联合测量与每个竞争纯实比特态族所能采用的全部联合测量比较。",
+      "credit": "Maria Kvashchuk、Polina Chernyshova、Lucas E. A. Porto、Ties-A. Ohst、Lucas B. Vieira 和 Marco Túlio Quintino 提出此问。作者在定理八点二证明态数大于副本数时的最优性，并报告该范围之外的数值证据。",
+      "motivation": "收到同一个未知状态的多份副本后，可以用联合测量识别制备标签。论文作者询问，当先验概率相等且所有态均为纯实比特时，等角间隔的布洛赫向量是否总能获得最高识别成功率。",
+      "statement": "设 $N,k$ 为正整数。对 $i=0,\\ldots,N-1$，令\n$$\nu_i=\n\\begin{pmatrix}\n\\cos(\\pi i/N)\\\\\n\\sin(\\pi i/N)\n\\end{pmatrix},\n\\qquad\nP_i=u_i u_i^{\\mathsf T}.\n$$\n这些投影的布洛赫向量在 $XZ$ 平面内等角间隔分布。在所有含 $N$ 个纯实比特的态族中，正多边形态族是否总能达到均匀先验下的最大 $k$ 副本可区分度？等价地，对任意正整数 $N,k$ 以及任意由 $N$ 个纯实比特密度矩阵组成的带标签态族 $(\\rho_i)_{i=0}^{N-1}$，是否都有\n$$\n\\operatorname{Discr}_k((\\rho_i)_{i=0}^{N-1})\n\\le \\operatorname{Discr}_k((P_i)_{i=0}^{N-1})?\n$$",
+      "title": "正多边形态族是否在多副本纯实比特区分中总是最优？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-215921-EB93-RegularPolygonsMaximizeMulticopyPureRebitDiscriminability",
+  "review_scope": {
+    "boundary_cases": "One label gives success one. With two labels the reference uses orthogonal states and reaches success one. The formula applies with a single copy and retains the unresolved range with at least three labels.",
+    "correspondence": {
+      "conclusion": "For each admissible pair the best success probability of any competing pure real ensemble is at most the best success probability of the equally spaced reference ensemble.",
+      "correspondence": "The trace against a rank one tensor projector is a quadratic form. Real parts of complex effects preserve those quadratic forms and feasibility. Compactness of the joint measurement set converts the comparison of maxima into the existential polygon measurement used in Lean.",
+      "definitions": "The real unit vectors generate rank one density matrices, the tensor vectors represent identical copies, and normalized positive measurement effects yield the uniform success probability of Definition One.",
+      "hypotheses": "The number of labels and the number of copies are positive, the source label is uniform, the competing density matrices are pure and real, and every candidate measurement is a joint positive operator-valued measure.",
+      "reviewer": "site-review-0Y-6-m0nk0hihWTL_ZikBClEzhCh3eMLFniKdPbSJck",
+      "scope": "This covers Section Twelve, Question Two as stated, including the range where the number of states does not exceed the number of copies. Theorem Eight point Two supplies the partial case where the number of states exceeds the number of copies.",
+      "source_statement": "Question Two in Section Twelve asks whether a regular polygon is the most discriminable pure rebit ensemble for every number of copies. Sections Eight point Two and Eleven point Three make the quantification over the number of labels explicit."
+    },
+    "dependencies": "The source correspondence uses finite tensor coordinates, rank one trace identities, realification of effects and compactness of the feasible measurement set. The target imports Mathlib and does not assume a result about regular polygon optimality.",
+    "domains": "The natural parameters are positive and the finite tensor basis consists of strings of two-coordinate indices of the requested length. Each effect is on the full joint space, and the indexed ensembles have the same number of labels.",
+    "nonvacuity": "Real unit vector ensembles exist for every label count. The uniform identity effects give a feasible measurement. Finite dimensional compactness and continuity ensure attainment for the reference and every competitor.",
+    "preparer": "site-publication-1c1476fdd705b4064e8c2bd1f0fdb2df7bd95e2e",
+    "reviewer": "site-review-0Y-6-m0nk0hihWTL_ZikBClEzhCh3eMLFniKdPbSJck",
+    "source_sha256": "21ec3976ed4463afd50bd50c4f71dd6ca68866b3a8ce3cbd87963507435e3078",
+    "target_digest": "d7d4cfcf7cac0966db4d597fa60a6f985762afb11e726af4cc111adf3207db12"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Maria Kvashchuk",
+      "Polina Chernyshova",
+      "Lucas E. A. Porto",
+      "Ties-A. Ohst",
+      "Lucas B. Vieira",
+      "Marco Túlio Quintino"
+    ],
+    "locator": "Section Twelve, Question Two, and Section Eleven, subsection Three, page twenty-one. See Section Two, Definitions One through Three, page three, and Section Eight, subsections One and Two, pages sixteen and seventeen.",
+    "path": "README.md",
+    "prior_credit": "The cited authors posed the question and reported numerical evidence. Their Theorem Eight dot Two proves regular polygon optimality whenever the number of states exceeds the number of copies.",
+    "revision": "1c1476fdd705b4064e8c2bd1f0fdb2df7bd95e2e",
+    "sha256": "21ec3976ed4463afd50bd50c4f71dd6ca68866b3a8ce3cbd87963507435e3078"
+  },
+  "source_digest": "21ec3976ed4463afd50bd50c4f71dd6ca68866b3a8ce3cbd87963507435e3078",
+  "sources": {
+    "README.md": {
+      "sha256": "21ec3976ed4463afd50bd50c4f71dd6ca68866b3a8ce3cbd87963507435e3078"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ N k : ℕ, 0 < N → 0 < k →\n    let basisIndex := Fin k → Fin 2\n    let polygon : Fin N → Fin 2 → ℝ := fun i j =>\n      let angle := Real.pi * (i.val : ℝ) / (N : ℝ)\n      if j.val = 0 then Real.cos angle else Real.sin angle\n    let tensorVector (v : Fin 2 → ℝ) (a : basisIndex) : ℝ :=\n      Finset.prod Finset.univ (fun t : Fin k => v (a t))\n    let isPOVM (M : Fin N → Matrix basisIndex basisIndex ℝ) : Prop :=\n      (∀ i a b, M i a b = M i b a) ∧\n      (∀ i (x : basisIndex → ℝ),\n        0 ≤ Finset.sum Finset.univ (fun a =>\n          Finset.sum Finset.univ (fun b => x a * M i a b * x b))) ∧\n      (∀ a b : basisIndex,\n        Finset.sum Finset.univ (fun i => M i a b) =\n          (if a = b then (1 : ℝ) else 0))\n    let success (v : Fin N → Fin 2 → ℝ)\n        (M : Fin N → Matrix basisIndex basisIndex ℝ) : ℝ :=\n      Finset.sum Finset.univ (fun i =>\n        Finset.sum Finset.univ (fun a =>\n          Finset.sum Finset.univ (fun b =>\n            tensorVector (v i) a * M i a b * tensorVector (v i) b))) / (N : ℝ)\n    ∃ M : Fin N → Matrix basisIndex basisIndex ℝ, isPOVM M ∧\n      ∀ v : Fin N → Fin 2 → ℝ, (∀ i, v i 0 ^ 2 + v i 1 ^ 2 = 1) →\n        ∀ E : Fin N → Matrix basisIndex basisIndex ℝ, isPOVM E →\n          success v E ≤ success polygon M\n",
+    "state": "preparing",
+    "target_digest": "d7d4cfcf7cac0966db4d597fa60a6f985762afb11e726af4cc111adf3207db12"
+  },
+  "target_id": "proposition"
+}
